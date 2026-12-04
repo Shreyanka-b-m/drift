@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0820">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Drift">
+  <meta name="description" content="Drift — a tiny neon tilt game. Tilt your phone to dodge, grab gems, build combos.">
+  <title>Drift — tilt to dodge</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div id="flash" aria-hidden="true"></div>
+
+  <!-- HUD -->
+  <header id="hud" class="hud hidden">
+    <div class="hud-pill">
+      <span class="gem-ico" aria-hidden="true"></span>
+      <span id="gemCount">0</span>
+      <span id="shieldPip" class="shield-pip hidden" title="Shield active"></span>
+    </div>
+    <div class="hud-score">
+      <div id="score">0</div>
+      <div id="combo" class="combo"></div>
+    </div>
+    <button id="pauseBtn" class="icon-btn" aria-label="Pause">
+      <svg viewBox="0 0 24 24" width="20" height="20"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+    </button>
+  </header>
+
+  <!-- Countdown -->
+  <div id="countdown" class="countdown hidden">
+    <div id="countNum" class="count-num">3</div>
+    <div class="count-sub">Hold your phone the way you like</div>
+  </div>
+
+  <!-- Menu -->
+  <section id="menu" class="screen">
+    <div class="card menu-card">
+      <div class="logo">
+        <div class="logo-orb"></div>
+        <h1>DRIFT</h1>
+      </div>
+      <p class="tag">Tilt to steer. Dodge the neon.<br>Grab the gems.</p>
+      <button id="playBtn" class="btn primary">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+        Play
+      </button>
+      <div class="best-chip">BEST <span id="menuBest">0</span></div>
+      <ul class="howto">
+        <li><span class="dot cyan"></span><b>Tilt</b> to roll the orb</li>
+        <li><span class="dot gold"></span><b>Gems</b> back to back build a combo</li>
+        <li><span class="dot blue"></span><b>Shields</b> save you once</li>
+      </ul>
+      <div id="controlHint" class="hint"></div>
+    </div>
+    <button id="muteBtn" class="icon-btn corner" aria-label="Toggle sound"></button>
+    <div id="installHint" class="install hidden"></div>
+  </section>
+
+  <!-- Pause -->
+  <section id="pause" class="screen hidden">
+    <div class="card">
+      <h2>Paused</h2>
+      <button id="resumeBtn" class="btn primary">Resume</button>
+      <button id="recalBtn" class="btn ghost">Recalibrate tilt</button>
+      <button id="quitBtn" class="btn ghost">Quit to menu</button>
+    </div>
+  </section>
+
+  <!-- Game over -->
+  <section id="over" class="screen hidden">
+    <div class="card">
+      <div class="over-label">GAME OVER</div>
+      <div id="newBest" class="new-best hidden">★ NEW BEST ★</div>
+      <div id="finalScore" class="final-score">0</div>
+      <div class="stats">
+        <div><span class="label">Best</span><span id="finalBest">0</span></div>
+        <div><span class="label">Gems</span><span id="finalGems">0</span></div>
+        <div><span class="label">Time</span><span id="finalTime">0s</span></div>
+      </div>
+      <button id="againBtn" class="btn primary">Play again</button>
+      <button id="homeBtn" class="btn ghost">Menu</button>
+    </div>
+  </section>
+
+  <script src="game.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
